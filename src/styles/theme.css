@@ -1,0 +1,194 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size: 16px;
+  
+  /* Canvas & Warm Surfaces */
+  --background: #fffaf0;
+  --canvas: #fffaf0;
+  --foreground: #0a0a0a;
+  
+  --surface-card: #f5f0e0;
+  --surface-soft: #faf5e8;
+  --surface-strong: #ebe6d6;
+  --surface-dark: #0a1a1a;
+  --surface-dark-elevated: #1a2a2a;
+  
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  
+  /* Primary ink colors */
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #faf5e8;
+  --secondary-foreground: #0a0a0a;
+  
+  /* Borders and elements */
+  --border: #e5e5e5;
+  --hairline: #e5e5e5;
+  --input: #ffffff;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --ring: #0a0a0a;
+  
+  /* Saturated Brand Feature Colors */
+  --brand-pink: #ff4d8b;
+  --brand-teal: #1a3a3a;
+  --brand-lavender: #b8a4ed;
+  --brand-peach: #ffb084;
+  --brand-ochre: #e8b94a;
+  --brand-mint: #a4d4c5;
+  --brand-coral: #ff6b5a;
+  
+  /* Text specific */
+  --ink: #0a0a0a;
+  --body-strong: #1a1a1a;
+  --body: #3a3a3a;
+  --muted: #6a6a6a;
+  --muted-soft: #9a9a9a;
+  
+  /* Semantic */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  --radius: 1rem;
+}
+
+/* Maintain warm cream theme in dark mode */
+.dark {
+  --background: #fffaf0;
+  --canvas: #fffaf0;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --border: #e5e5e5;
+  --hairline: #e5e5e5;
+  --surface-card: #f5f0e0;
+  --surface-soft: #faf5e8;
+  --surface-strong: #ebe6d6;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  
+  --color-background: var(--background);
+  --color-canvas: var(--canvas);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  
+  /* Clay Brand Colors */
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-brand-peach: var(--brand-peach);
+  --color-brand-ochre: var(--brand-ochre);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-coral: var(--brand-coral);
+  
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-card: var(--surface-card);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  
+  --color-ink: var(--ink);
+  --color-body-strong: var(--body-strong);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  
+  /* Radius Tokens */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  /* Headlines run Plain Black style: Inter font, weight 500, tight line height and letter spacing */
+  h1 {
+    font-size: 4.5rem; /* 72px */
+    font-weight: 500;
+    line-height: 1.0;
+    letter-spacing: -2.5px;
+  }
+
+  h2 {
+    font-size: 3.5rem; /* 56px */
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -2px;
+  }
+
+  h3 {
+    font-size: 2.5rem; /* 40px */
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  h4 {
+    font-size: 2rem; /* 32px */
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.0;
+  }
+
+  input {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
